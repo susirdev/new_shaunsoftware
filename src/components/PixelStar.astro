@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+  size?: number;
+}
+
+const { class: className, size = 20 } = Astro.props;
+---
+
+<svg
+  class:list={["pixel-star", className]}
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 16 16"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M7 1h2v3h2v2h3v2h-2v1h2v2H11v2H9v2H7v-2H5v-2H2v-2h2V9H2V7h3V5h2V1Z" fill="#ffc94a" stroke="#191714" stroke-width="1" />
+  <path d="M7 6h2v4H7z" fill="#191714" />
+</svg>
+
+<style>
+  .pixel-star {
+    display: inline-block;
+    flex: none;
+  }
+</style>

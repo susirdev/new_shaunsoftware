@@ -1,0 +1,287 @@
+---
+import Icon from "@/components/Icon.astro";
+
+const sources = [
+  {
+    name: "VRS standing-data",
+    detail: "航班号 → 常飞航线",
+    license: "CC0 1.0",
+    href: "https://github.com/vradarserver/standing-data",
+  },
+  {
+    name: "中国铁路 GTFS（Jeremy Gao）",
+    detail: "列车时刻表",
+    license: "CC BY 4.0",
+    href: "https://github.com/wensimehrp/chinese-railway-gtfs",
+  },
+  {
+    name: "OpenStreetMap",
+    detail: "车站坐标",
+    license: "ODbL 1.0",
+    href: "https://www.openstreetmap.org/copyright",
+  },
+  {
+    name: "OurAirports",
+    detail: "机场资料",
+    license: "公有领域",
+    href: "https://ourairports.com/data/",
+  },
+];
+---
+
+<section class="data-section container" aria-labelledby="data-title">
+  <div class="data-note">
+    <div class="data-head">
+      <div class="data-copy">
+        <p class="kicker">Open data · 数据说明</p>
+        <h2 id="data-title">数据来自公开的班表，不是算命。</h2>
+        <p>
+          航班结果是这个号码常飞的航线，不保证某天执飞；列车按北京时间核对社区整理的时刻表，实际以
+          12306 为准。命运之旅不出售机票或车票。
+        </p>
+      </div>
+      <a class="btn btn--paper data-btn" href="/data/">
+        数据来源与许可
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+
+    <ul class="source-grid">
+      {
+        sources.map((source) => (
+          <li>
+            <a
+              class="source-link"
+              href={source.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="source-top">
+                <span class="source-license">{source.license}</span>
+                <Icon name="external" size={15} />
+              </span>
+              <span class="source-name">{source.name}</span>
+              <span class="source-detail">{source.detail}</span>
+              <span class="visually-hidden">（在新窗口打开）</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .data-section {
+    padding-top: 72px;
+  }
+
+  .data-note {
+    padding: clamp(27px, 3.5vw, 40px) clamp(23px, 3.6vw, 40px) clamp(26px, 3.3vw, 37px);
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .data-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 38px;
+  }
+
+  .data-copy {
+    max-width: 700px;
+    min-width: 0;
+  }
+
+  .kicker {
+    margin-bottom: 11px;
+  }
+
+  h2 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(25px, 2.8vw, 32px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.022em;
+  }
+
+  .data-copy > p:last-child {
+    margin-top: 11px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .data-btn {
+    flex: none;
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+
+  .source-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 25px;
+    padding-top: 24px;
+    border-top: 2px dashed var(--dash);
+  }
+
+  .source-grid > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .source-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 13px 14px 15px;
+    background: #f9f3e4;
+    border: 1.5px solid var(--line-soft);
+    border-radius: 11px;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 160ms ease,
+      box-shadow 160ms var(--ease-out),
+      background-color 160ms ease;
+  }
+
+  .source-link:hover {
+    background: var(--paper-bright);
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: translate(-1px, -1px);
+  }
+
+  .source-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    color: var(--ink-muted);
+  }
+
+  .source-license {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    color: var(--ink);
+    background: var(--butter-pale);
+    border: 1px solid rgba(25, 23, 20, 0.36);
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.7;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+  }
+
+  .source-link:hover .source-top :global(svg) {
+    color: var(--ink);
+  }
+
+  .source-name {
+    margin-top: 9px;
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .source-detail {
+    margin-top: 2px;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 960px) {
+    .data-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 19px;
+    }
+
+    .data-copy {
+      max-width: 640px;
+    }
+
+    .data-btn {
+      padding: 8px 15px;
+    }
+
+    .source-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .data-section {
+      padding-top: 52px;
+    }
+
+    .data-note {
+      padding: 25px 21px 24px;
+    }
+
+    .kicker {
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+
+    h2 {
+      font-size: 25px;
+    }
+
+    .data-copy > p:last-child {
+      font-size: 15px;
+    }
+
+    .data-head {
+      gap: 17px;
+    }
+
+    .source-grid {
+      gap: 10px;
+      margin-top: 21px;
+      padding-top: 20px;
+    }
+
+    .source-link {
+      padding: 11px 11px 13px;
+    }
+
+    .source-name {
+      font-size: 13.5px;
+    }
+
+    .source-detail {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .data-note {
+      padding-inline: 17px;
+    }
+
+    .source-grid {
+      gap: 8px;
+    }
+
+    .source-link {
+      padding-inline: 9px;
+    }
+  }
+</style>

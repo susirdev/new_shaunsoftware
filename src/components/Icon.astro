@@ -1,0 +1,181 @@
+---
+interface Props {
+  name:
+    | "mail"
+    | "grid"
+    | "calendar"
+    | "plane"
+    | "train"
+    | "route"
+    | "database"
+    | "map"
+    | "ticket"
+    | "share"
+    | "shield"
+    | "star"
+    | "arrow-right"
+    | "arrow-down"
+    | "play"
+    | "pause"
+    | "external"
+    | "chevron-down";
+  class?: string;
+  size?: number;
+}
+
+const { name, class: className, size = 24 } = Astro.props;
+const isFilled = ["plane", "star", "play", "pause"].includes(name);
+---
+
+<svg
+  class:list={["icon", className]}
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={isFilled ? "currentColor" : "none"}
+  stroke={isFilled ? "none" : "currentColor"}
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    name === "mail" && (
+      <>
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+        <path d="m3.5 6.5 8.5 7 8.5-7" />
+      </>
+    )
+  }
+  {
+    name === "grid" && (
+      <g fill="#ffc33c" stroke-width="2">
+        <rect x="2" y="2" width="8" height="8" rx="1.8" />
+        <rect x="14" y="2" width="8" height="8" rx="1.8" />
+        <rect x="2" y="14" width="8" height="8" rx="1.8" />
+        <rect x="14" y="14" width="8" height="8" rx="1.8" />
+      </g>
+    )
+  }
+  {
+    name === "calendar" && (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+        <path d="M8 14h2M14 14h2M8 17.5h2" stroke-width="2.2" />
+      </>
+    )
+  }
+  {
+    name === "plane" && (
+      <path d="M21.6 15.4v-2.1L13.5 8V3.6a1.5 1.5 0 0 0-3 0V8l-8.1 5.3v2.1l8.1-2.5v5.8l-2.2 1.6v1.5l3.7-1 3.7 1v-1.5l-2.2-1.6v-5.8l8.1 2.5Z" />
+    )
+  }
+  {
+    name === "train" && (
+      <>
+        <rect x="4.5" y="2.5" width="15" height="15.5" rx="4" />
+        <path d="M4.5 10.5h15M8 21l2-3M16 21l-2-3" />
+        <circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+        <circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+      </>
+    )
+  }
+  {
+    name === "route" && (
+      <>
+        <circle cx="5" cy="18" r="2.5" />
+        <circle cx="19" cy="6" r="2.5" />
+        <path d="M7.5 18h3a3 3 0 0 0 3-3v-6a3 3 0 0 1 3-3" stroke-dasharray="1.5 3.2" />
+        <path d="m12.5 3.5 2 2.5-2 2.5" />
+      </>
+    )
+  }
+  {
+    name === "database" && (
+      <>
+        <ellipse cx="12" cy="6" rx="8" ry="3" />
+        <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
+        <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+      </>
+    )
+  }
+  {
+    name === "map" && (
+      <>
+        <path d="m9 4-6 2.2v13.6L9 17.6l6 2.4 6-2.2V4.2l-6 2.2L9 4Z" />
+        <path d="M9 4v13.6M15 6.4V20" />
+      </>
+    )
+  }
+  {
+    name === "ticket" && (
+      <>
+        <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5V8Z" />
+        <path d="M15 6v12" stroke-dasharray="2 3" />
+        <path d="M7 10h4M7 14h4" />
+      </>
+    )
+  }
+  {
+    name === "share" && (
+      <>
+        <circle cx="18" cy="5" r="2.8" />
+        <circle cx="6" cy="12" r="2.8" />
+        <circle cx="18" cy="19" r="2.8" />
+        <path d="m8.5 10.6 7-4.3M8.5 13.4l7 4.3" />
+      </>
+    )
+  }
+  {
+    name === "shield" && (
+      <>
+        <path d="M12 2.8 4.2 6v5.7c0 4.6 3.3 7.9 7.8 9.3 4.5-1.4 7.8-4.7 7.8-9.3V6L12 2.8Z" />
+        <path d="m8.5 11.8 2.3 2.3 4.7-4.8" />
+      </>
+    )
+  }
+  {
+    name === "star" && (
+      <path d="M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5 12 1.8Z" />
+    )
+  }
+  {
+    name === "arrow-right" && <path d="M4 12h15m-6-6 6 6-6 6" />
+  }
+  {
+    name === "arrow-down" && <path d="M12 4v15m-6-6 6 6 6-6" />
+  }
+  {
+    name === "play" && <path d="M8.5 5.2v13.6L19.2 12 8.5 5.2Z" />
+  }
+  {
+    name === "pause" && (
+      <>
+        <rect x="6" y="5" width="4.2" height="14" rx="1" />
+        <rect x="13.8" y="5" width="4.2" height="14" rx="1" />
+      </>
+    )
+  }
+  {
+    name === "external" && (
+      <>
+        <path d="M14 4h6v6M20 4 10.5 13.5" />
+        <path d="M10 6H5.5A1.5 1.5 0 0 0 4 7.5v11A1.5 1.5 0 0 0 5.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" />
+      </>
+    )
+  }
+  {
+    name === "chevron-down" && <path d="m6 9 6 6 6-6" />
+  }
+</svg>
+
+<style>
+  .icon {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+</style>

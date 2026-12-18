@@ -1,0 +1,154 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/document.css";
+
+const title = "数据来源与许可 · Shaun Software";
+const description =
+  "命运之旅的数据来源、版本、许可与署名：VRS standing-data（CC0）、中国铁路 GTFS（CC BY 4.0，Jeremy Gao）、OpenStreetMap（ODbL）、OurAirports（公有领域）。";
+
+const table = [
+  {
+    data: "航班号 → 常飞航线",
+    source: "VRS standing-data",
+    sourceHref: "https://github.com/vradarserver/standing-data",
+    license: "CC0 1.0",
+    note: "356,525 条航线，818 家航司",
+  },
+  {
+    data: "列车时刻表",
+    source: "中国铁路 GTFS（Jeremy Gao）",
+    sourceHref: "https://github.com/wensimehrp/chinese-railway-gtfs",
+    license: "CC BY 4.0",
+    note: "11,997 趟，覆盖 2026-11-26 至 2027-02-27",
+  },
+  {
+    data: "车站坐标",
+    source: "OpenStreetMap 贡献者",
+    sourceHref: "https://www.openstreetmap.org/copyright",
+    license: "ODbL 1.0",
+    note: "取自同一份 GTFS 的 stops.txt",
+  },
+  {
+    data: "机场资料",
+    source: "OurAirports",
+    sourceHref: "https://ourairports.com/data/",
+    license: "公有领域",
+    note: "机场与城市名称",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="doc-hero container">
+    <p class="kicker">Open data · 透明与署名</p>
+    <h1 class="doc-title"><mark>数据</mark>来源与许可</h1>
+    <p class="doc-lede">
+      App 不联网查询。航班、列车、机场数据都随安装包发布，查找和揭晓都在本机完成。
+    </p>
+    <ul class="doc-badges" aria-label="数据说明要点">
+      <li class="doc-badge">4 类公开数据源</li>
+      <li class="doc-badge">版本与许可逐项列明</li>
+      <li class="doc-badge">查找与揭晓都在本机</li>
+    </ul>
+  </div>
+
+  <div class="container">
+    <article class="doc-card doc-card--data legal-body" aria-label="数据来源与许可正文">
+      <h2 id="sources"><span class="sec-no" aria-hidden="true">01</span>数据源一览</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">命运之旅当前使用的数据源、许可与版本</caption>
+          <thead>
+            <tr>
+              <th scope="col">数据</th>
+              <th scope="col">来源</th>
+              <th scope="col">许可</th>
+              <th scope="col">当前版本</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              table.map((row) => (
+                <tr>
+                  <td data-label="数据">{row.data}</td>
+                  <td data-label="来源">
+                    <a href={row.sourceHref} target="_blank" rel="noopener noreferrer">
+                      {row.source}
+                    </a>
+                  </td>
+                  <td data-label="许可">{row.license}</td>
+                  <td data-label="当前版本">{row.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="flights"><span class="sec-no" aria-hidden="true">02</span><span class="heading-text">航班：这个<span class="nowrap">号码</span>常飞哪些机场</span></h2>
+      <p>
+        VRS standing-data 记录的是每个航班号通常飞哪两个机场，由 Virtual Radar
+        Server 用户根据无线电记录和人工补录整理。数据没有日期和时刻，不代表某天一定执飞，界面因此标为「常飞航线」。
+      </p>
+      <p>
+        构建时做了这些处理：ICAO 航司和机场代码换成 IATA
+        代码，换不了的丢弃；只保留纯数字、不超过 4
+        位的航班号；只保留起止都是客运机场的航线；按名称剔除货运航司；多段航线保留经停站。
+      </p>
+
+      <h2 id="trains"><span class="sec-no" aria-hidden="true">03</span>列车：某天有没有这趟车，精确到天</h2>
+      <p>
+        时刻表来自社区整理的中国铁路 GTFS（作者 Jeremy Gao，CC BY 4.0，已修改为
+        App 内的数据库格式）。按北京时间判断某天有没有这趟车，包括途经的每一站。
+      </p>
+      <p>
+        数据是计划时刻，不含正晚点和余票，实际开行以
+        <a href="https://www.12306.cn" target="_blank" rel="noopener noreferrer">12306</a>
+        为准。构建时剔除了时序异常的 197 趟列车。
+      </p>
+
+      <h2 id="stations"><span class="sec-no" aria-hidden="true">04</span>车站坐标与 ODbL</h2>
+      <p>
+        车站坐标取自同一份 GTFS 的 stops.txt，原始来源是
+        OpenStreetMap（ODbL 1.0）。车站表（编码、名称、经纬度）是 OpenStreetMap
+        数据的派生表，按 ODbL
+        的要求，这里说明它的生成方法：只保留时刻表用到的车站，取编码、名称和 WGS-84
+        经纬度，四舍五入到 5 位小数，没有其他改动。原始文件可从上面的 GTFS
+        发布页下载，按此方法即可重建。
+      </p>
+      <p>
+        App 内同样标注「© OpenStreetMap 贡献者」，见探索页结果下方、列车详情页地图下方，以及「设置 → 数据来源」。
+      </p>
+
+      <h2 id="maps"><span class="sec-no" aria-hidden="true">05</span>地图与坐标系</h2>
+      <p>
+        数据里的坐标一律是 WGS-84。路线地图的底图由 Apple
+        地图加载；在中国（含香港、澳门）Apple
+        地图使用高德底图，采用 GCJ-02 坐标系，所以坐标只在交给地图显示前转换一次，数据库和已保存的行程不做任何转换。
+      </p>
+
+      <h2 id="credits"><span class="sec-no" aria-hidden="true">06</span>署名</h2>
+      <ul>
+        <li>航班航线数据：VRS standing-data，CC0 1.0（不要求署名，仍在此注明）</li>
+        <li>
+          列车时刻表：Jeremy Gao，
+          <a href="https://github.com/wensimehrp/chinese-railway-gtfs" target="_blank" rel="noopener noreferrer">
+            中国铁路 GTFS
+          </a>，
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>，已修改
+        </li>
+        <li>车站坐标：© OpenStreetMap 贡献者，ODbL 1.0</li>
+        <li>机场资料：OurAirports，公有领域</li>
+      </ul>
+
+      <hr />
+      <p class="doc-endnote">
+        数据如何随版本更新、哪些情况查不到，见
+        <a href="/support/">支持与联系</a>；App 如何处理你的日期和行程，见
+        <a href="/privacy/">隐私政策</a>。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

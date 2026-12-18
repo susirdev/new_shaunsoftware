@@ -1,0 +1,437 @@
+---
+const shots = [
+  {
+    slug: "tickets",
+    no: "01",
+    tag: "票夹",
+    title: "机票和火车票，一起收好",
+    gif: "/shots/tickets.gif",
+    poster: "/shots/tickets-poster.webp",
+    width: 360,
+    height: 472,
+    alt: "命运之旅票夹界面：一张从墨尔本到新加坡的机票，和一张从南充到达州的火车票，一起收进票夹",
+    name: "票夹把机票和火车票收在一起",
+    portrait: false,
+  },
+  {
+    slug: "rail",
+    no: "02",
+    tag: "铁路",
+    title: "沿途每一站，都按时刻表",
+    gif: "/shots/rail.gif",
+    poster: "/shots/rail-poster.webp",
+    width: 360,
+    height: 472,
+    alt: "命运之旅铁路详情：C218 从成都东到巴中，沿线经过南充、营山、达州、平昌、巴中东，南充 08:26 上车、达州 09:44 下车，行程存进票夹",
+    name: "C218 沿途经过的每一站",
+    portrait: false,
+  },
+  {
+    slug: "sync",
+    no: "03",
+    tag: "同步",
+    title: "iCloud 同步，走你自己的账户",
+    gif: "/shots/sync.gif",
+    poster: "/shots/sync-poster.webp",
+    width: 360,
+    height: 472,
+    alt: "命运之旅保存演示：两台手机之间的行程记录，通过私人 CloudKit 数据库同步",
+    name: "在两台设备之间同步行程",
+    portrait: false,
+  },
+  {
+    slug: "language",
+    no: "04",
+    tag: "语言",
+    title: "中文 / English，跟随系统",
+    gif: "/shots/language.gif",
+    poster: "/shots/language-poster.webp",
+    width: 320,
+    height: 696,
+    alt: "命运之旅设置界面：语言可选跟随系统、简体中文或 English，外观同样跟随系统",
+    name: "中文与 English 界面切换",
+    portrait: true,
+  },
+];
+---
+
+<section id="shots" class="shots container" aria-labelledby="shots-title">
+  <div class="shots-head">
+    <div>
+      <p class="kicker">A closer look · 界面实拍</p>
+      <h2 id="shots-title">长这样，<mark>也真的会动</mark>。</h2>
+      <p class="shots-lede">纸感底色、票根边框。所有界面都按系统字体与动态字体排版。</p>
+    </div>
+    <p class="shots-from">界面截图来自 iPhone</p>
+  </div>
+
+  <ul class="shots-grid">
+    {
+      shots.map((shot) => (
+        <li>
+          <figure
+            class:list={["shot-card", { "shot-card--portrait": shot.portrait }]}
+            data-demo
+            data-gif={shot.gif}
+            data-poster={shot.poster}
+            data-demo-name={shot.name}
+          >
+            <div class="shot-screen">
+              <img
+                data-demo-img
+                src={shot.poster}
+                width={shot.width}
+                height={shot.height}
+                alt={shot.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="shot-caption">
+              <div class="shot-meta">
+                <span class="shot-tag">
+                  <span class="shot-no">{shot.no}</span>
+                  {shot.tag}
+                </span>
+                <button
+                  class="demo-toggle"
+                  type="button"
+                  data-demo-toggle
+                  aria-pressed="false"
+                  hidden
+                >
+                  <span class="demo-icon" aria-hidden="true"></span>
+                  <span data-demo-text>播放</span>
+                  <span class="visually-hidden">动图：{shot.name}</span>
+                </button>
+              </div>
+              <p class="shot-title">{shot.title}</p>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="shots-footnote">
+    <span class="footnote-mark" aria-hidden="true"></span>
+    静态预览为真实界面的定格；点击「播放」查看完整的操作动图。
+  </p>
+</section>
+
+<style>
+  .shots {
+    padding-top: 92px;
+  }
+
+  .shots-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+
+  .shots-head > div {
+    min-width: 0;
+  }
+
+  .kicker {
+    margin-bottom: 13px;
+  }
+
+  h2 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.8vw, 46px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.032em;
+  }
+
+  .shots-lede {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .shots-from {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    margin-bottom: 5px;
+    padding: 5px 12px;
+    color: var(--ink-soft);
+    background: rgba(255, 252, 244, 0.56);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+  }
+
+  .shots-from::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--butter-deep);
+  }
+
+  .shots-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 34px;
+  }
+
+  .shots-grid > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .shot-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    margin: 0;
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 180ms var(--ease-out),
+      box-shadow 180ms var(--ease-out);
+  }
+
+  .shot-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  .shot-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 360 / 472;
+    overflow: hidden;
+    background-color: #f8f1df;
+    border-bottom: 2px dashed var(--dash);
+  }
+
+  .shot-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .shot-card--portrait .shot-screen {
+    background-color: #fbf0cf;
+    background-image: radial-gradient(rgba(25, 23, 20, 0.12) 1px, transparent 1.3px);
+    background-size: 14px 14px;
+  }
+
+  .shot-card--portrait .shot-screen img {
+    width: auto;
+    max-width: 100%;
+    box-shadow: 0 0 0 0 transparent;
+    object-fit: contain;
+  }
+
+  .shot-caption {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 15px 17px 18px;
+  }
+
+  .shot-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 27px;
+    margin-bottom: 9px;
+  }
+
+  .shot-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .shot-no {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .shot-title {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 750;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  .shots-footnote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 29px;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .footnote-mark {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    background: var(--butter);
+    border: 1.5px solid var(--ink);
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 960px) {
+    .shots-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 720px;
+    }
+
+    .shot-title {
+      font-size: 17px;
+    }
+
+    .shot-caption {
+      padding: 16px 19px 20px;
+    }
+
+    .shot-meta {
+      margin-bottom: 10px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .shots {
+      padding-top: 58px;
+    }
+
+    .shots-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .kicker {
+      margin-bottom: 11px;
+      font-size: 11px;
+    }
+
+    h2 {
+      font-size: clamp(29px, 8vw, 36px);
+    }
+
+    .shots-lede {
+      margin-top: 9px;
+      font-size: 15.5px;
+    }
+
+    .shots-from {
+      margin-bottom: 0;
+      font-size: 10.5px;
+    }
+
+    .shots-grid {
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .shot-card {
+      border-radius: 15px;
+    }
+
+    .shot-caption {
+      padding: 11px 12px 14px;
+    }
+
+    .shot-meta {
+      min-height: 24px;
+      margin-bottom: 8px;
+    }
+
+    .shot-tag {
+      gap: 4px;
+      font-size: 10px;
+    }
+
+    .shot-title {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .shot-card :global(.demo-toggle) {
+      gap: 5px;
+      padding: 2px 7px 2px 6px;
+      font-size: 11px;
+      line-height: 1.65;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    .shot-card :global(.demo-icon) {
+      border-width: 4px 0 4px 6px;
+      border-color: transparent transparent transparent currentColor;
+    }
+
+    .shot-card.is-playing :global(.demo-icon) {
+      width: 7px;
+      height: 9px;
+      border-width: 0 2.5px;
+      border-color: currentColor;
+    }
+
+    .shots-footnote {
+      align-items: flex-start;
+      margin-top: 23px;
+      padding-inline: 10px;
+      font-size: 12px;
+    }
+
+    .footnote-mark {
+      margin-top: 6px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .shots-grid {
+      gap: 11px;
+    }
+
+    .shot-caption {
+      padding-inline: 10px;
+    }
+
+    .shot-title {
+      font-size: 13.5px;
+    }
+  }
+</style>

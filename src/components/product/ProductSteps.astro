@@ -1,0 +1,541 @@
+---
+import Icon from "@/components/Icon.astro";
+import PixelStar from "@/components/PixelStar.astro";
+
+const steps = [
+  {
+    n: "01",
+    title: "选一个日子",
+    desc: "生日、纪念日都行。它只在本机使用，不会发送到任何地方。",
+  },
+  {
+    n: "02",
+    title: "得到一个号码",
+    desc: "2 月 18 日就是 218，一顿饭的工夫就记住了。",
+  },
+  {
+    n: "03",
+    title: "揭晓两段旅程",
+    desc: "同号的航班与列车同时揭晓，地图把路线从起点走到终点。",
+  },
+];
+---
+
+<section id="how" class="steps container" aria-labelledby="how-title">
+  <div class="steps-head">
+    <div>
+      <p class="kicker">How it works · 揭晓流程</p>
+      <h2 id="how-title">三步，<mark>揭晓你的号</mark>。</h2>
+    </div>
+    <p class="steps-lede">
+      这不是占卜，是把一个日期放回真实班表里。
+      <span>航班来自公开航线资料，列车按北京时间核对当天时刻表。</span>
+    </p>
+  </div>
+
+  <ol class="steps-grid">
+    {
+      steps.map((step, index) => (
+        <li>
+          <article class="step-card">
+            {index === 0 && (
+              <div class="step-visual on-dark" aria-hidden="true">
+                <PixelStar class="visual-star visual-star--a" size={18} />
+                <PixelStar class="visual-star visual-star--b" size={13} />
+                <div class="mini-calendar">
+                  <div class="mini-calendar-head">2 月</div>
+                  <div class="mini-calendar-day">18</div>
+                </div>
+                <span class="mini-hand-note">一个重要的日子</span>
+              </div>
+            )}
+            {index === 1 && (
+              <div class="step-visual on-dark" aria-hidden="true">
+                <PixelStar class="visual-star visual-star--c" size={18} />
+                <PixelStar class="visual-star visual-star--d" size={12} />
+                <span class="mini-date-chip">2 月 18 日</span>
+                <Icon name="arrow-right" class="mini-arrow" size={18} />
+                <div class="mini-flaps">
+                  <span>2</span>
+                  <span>1</span>
+                  <span>8</span>
+                </div>
+              </div>
+            )}
+            {index === 2 && (
+              <div class="step-visual on-dark" aria-hidden="true">
+                <PixelStar class="visual-star visual-star--e" size={16} />
+                <PixelStar class="visual-star visual-star--f" size={12} />
+                <div class="mini-tickets">
+                  <span class="micro-ticket micro-ticket--flight">
+                    <Icon name="plane" size={14} />
+                    <strong>MU218</strong>
+                    <span>日内瓦 → 上海</span>
+                  </span>
+                  <span class="micro-ticket micro-ticket--train">
+                    <Icon name="train" size={15} />
+                    <strong>C218</strong>
+                    <span>成都东 → 巴中</span>
+                  </span>
+                </div>
+              </div>
+            )}
+            <div class="step-body">
+              <span class="step-index">STEP {step.n}</span>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .steps {
+    padding-top: 6px;
+  }
+
+  .steps-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 52px;
+  }
+
+  .kicker {
+    margin-bottom: 13px;
+  }
+
+  h2 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.8vw, 46px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.032em;
+  }
+
+  .steps-lede {
+    flex: 0 1 398px;
+    padding-bottom: 5px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 550;
+    line-height: 1.75;
+  }
+
+  .steps-lede span {
+    display: block;
+    margin-top: 5px;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 34px;
+  }
+
+  .steps-grid > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .step-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 180ms var(--ease-out),
+      box-shadow 180ms var(--ease-out);
+  }
+
+  .step-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  /* Ticket-window illustrations, built from the app's own visual vocabulary. */
+  .step-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    height: 154px;
+    padding: 14px 20px;
+    overflow: hidden;
+    background-color: #fbf0cf;
+    background-image: radial-gradient(rgba(25, 23, 20, 0.115) 1px, transparent 1.3px);
+    background-size: 15px 15px;
+    border-bottom: 2px dashed var(--dash);
+  }
+
+  .step-visual :global(.visual-star) {
+    position: absolute;
+    opacity: 0.9;
+  }
+
+  .step-visual :global(.visual-star--a) {
+    top: 18px;
+    left: 24%;
+    transform: rotate(-8deg);
+  }
+
+  .step-visual :global(.visual-star--b) {
+    bottom: 22px;
+    right: 23%;
+  }
+
+  .step-visual :global(.visual-star--c) {
+    top: 16px;
+    right: 20%;
+    transform: rotate(8deg);
+  }
+
+  .step-visual :global(.visual-star--d) {
+    bottom: 20px;
+    left: 14%;
+  }
+
+  .step-visual :global(.visual-star--e) {
+    top: 17px;
+    left: 13%;
+    transform: rotate(-8deg);
+  }
+
+  .step-visual :global(.visual-star--f) {
+    bottom: 15px;
+    right: 12%;
+    opacity: 0.75;
+  }
+
+  .mini-calendar {
+    width: 90px;
+    overflow: hidden;
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: 11px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-3deg);
+  }
+
+  .mini-calendar-head {
+    padding: 4px 8px;
+    background: var(--butter);
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  .mini-calendar-day {
+    padding: 1px 8px 4px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    text-align: center;
+  }
+
+  .mini-hand-note {
+    margin-left: 13px;
+    padding: 7px 12px 8px;
+    color: var(--ink);
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.5;
+    transform: rotate(2.5deg);
+    white-space: nowrap;
+  }
+
+  .mini-date-chip {
+    padding: 7px 10px;
+    color: var(--ink);
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-size: 13.5px;
+    font-weight: 650;
+    line-height: 1.5;
+    white-space: nowrap;
+    transform: rotate(-1.5deg);
+  }
+
+  .mini-arrow {
+    color: var(--ink);
+    opacity: 0.75;
+  }
+
+  .mini-flaps {
+    display: flex;
+    gap: 6px;
+    transform: rotate(1.5deg);
+  }
+
+  .mini-flaps span {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 48px;
+    color: var(--butter-bright);
+    background: #22201b;
+    border: 1.5px solid var(--ink);
+    border-radius: 7px;
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .mini-flaps span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 252, 244, 0.16);
+  }
+
+  .mini-tickets {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-items: center;
+  }
+
+  .micro-ticket {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px 5px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 var(--ink);
+    font-size: 12px;
+    line-height: 1.65;
+    white-space: nowrap;
+  }
+
+  .micro-ticket strong {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .micro-ticket--flight {
+    color: var(--ink);
+    background: var(--butter-bright);
+    transform: rotate(-2deg) translateX(-7px);
+  }
+
+  .micro-ticket--train {
+    color: var(--paper-bright);
+    background: #22201b;
+    border-color: var(--ink);
+    transform: rotate(1.8deg) translateX(8px);
+  }
+
+  .micro-ticket--train :global(svg) {
+    color: var(--butter-bright);
+  }
+
+  .step-body {
+    padding: 21px 25px 27px;
+  }
+
+  .step-index {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.12em;
+  }
+
+  .step-index::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--butter);
+    border: 1.5px solid var(--ink);
+  }
+
+  .step-body h3 {
+    margin-top: 8px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+  }
+
+  .step-body p {
+    margin-top: 9px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 1024px) {
+    .step-body {
+      padding: 20px 21px 25px;
+    }
+
+    .step-body h3 {
+      font-size: 22px;
+    }
+
+    .step-body p {
+      font-size: 15px;
+    }
+
+    .mini-hand-note {
+      margin-left: 9px;
+      padding: 6px 9px;
+      font-size: 13px;
+    }
+
+    .mini-date-chip {
+      padding: 6px 8px;
+      font-size: 12.5px;
+    }
+
+    .step-visual {
+      padding-inline: 12px;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .steps-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .steps-lede {
+      flex: none;
+      max-width: 520px;
+      padding-bottom: 0;
+    }
+
+    .steps-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: minmax(264px, 36%) 1fr;
+      align-items: stretch;
+    }
+
+    .step-visual {
+      height: auto;
+      min-height: 158px;
+      border-right: 2px dashed var(--dash);
+      border-bottom: 0;
+    }
+
+    .step-body {
+      align-self: center;
+      padding: 22px 24px 24px 26px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .steps {
+      padding-top: 0;
+    }
+
+    .kicker {
+      margin-bottom: 11px;
+    }
+
+    h2 {
+      font-size: clamp(29px, 8vw, 36px);
+    }
+
+    .steps-lede {
+      font-size: 15.5px;
+    }
+
+    .steps-lede span {
+      font-size: 13px;
+    }
+
+    .step-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-visual {
+      height: 148px;
+      min-height: 0;
+      border-right: 0;
+      border-bottom: 2px dashed var(--dash);
+    }
+
+    .step-body {
+      padding: 21px 23px 24px;
+    }
+
+    .step-body h3 {
+      font-size: 24px;
+    }
+
+    .step-body p {
+      font-size: 15.5px;
+    }
+
+    .mini-hand-note {
+      margin-left: 12px;
+      padding: 7px 11px;
+      font-size: 14px;
+    }
+
+    .mini-date-chip {
+      padding: 7px 10px;
+      font-size: 13.5px;
+    }
+
+    .step-visual {
+      gap: 11px;
+      padding-inline: 18px;
+    }
+  }
+</style>

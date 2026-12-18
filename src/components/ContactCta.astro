@@ -1,0 +1,194 @@
+---
+import Icon from "./Icon.astro";
+import PixelStar from "./PixelStar.astro";
+---
+
+<aside class="cta-panel on-dark" aria-labelledby="hello-title">
+  <div class="cta-stars" aria-hidden="true">
+    <PixelStar class="star star--one" size={26} />
+    <PixelStar class="star star--two" size={16} />
+    <PixelStar class="star star--three" size={20} />
+  </div>
+  <div class="cta-copy">
+    <p class="kicker">来信 · Say hello</p>
+    <h2 id="hello-title">App Store 相见之前，<br />先写封信。</h2>
+    <p>
+      用着不顺手、查不到某趟车、想加一个城市——都欢迎告诉我们。每封信都会读。
+    </p>
+  </div>
+  <div class="cta-action">
+    <a class="btn cta-btn" href="mailto:support@shaunx.me">
+      <Icon name="mail" />
+      <span>support@shaunx.me</span>
+    </a>
+    <span class="cta-note">每封都读 · 一般在一两天内回复</span>
+  </div>
+</aside>
+
+<style>
+  .cta-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px 48px;
+    overflow: hidden;
+    padding: clamp(32px, 4.6vw, 54px) clamp(26px, 5vw, 58px);
+    color: var(--paper-bright);
+    background-color: var(--ink);
+    background-image:
+      radial-gradient(rgba(255, 252, 244, 0.09) 1px, transparent 1.3px),
+      linear-gradient(135deg, rgba(247, 188, 52, 0.07), transparent 48%);
+    background-size: 19px 19px, 100% 100%;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: 6px 6px 0 var(--butter);
+  }
+
+  .cta-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+  }
+
+  .kicker {
+    color: var(--butter-bright);
+    margin-bottom: 13px;
+  }
+
+  .kicker::before {
+    background: var(--butter-bright);
+    border-color: var(--butter-bright);
+    box-shadow: none;
+  }
+
+  h2 {
+    color: var(--paper-bright);
+    font-size: clamp(30px, 3.7vw, 44px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+  }
+
+  .cta-copy > p:last-child {
+    max-width: 630px;
+    margin-top: 16px;
+    color: rgba(255, 252, 244, 0.78);
+    font-size: 16px;
+    line-height: 1.8;
+    text-wrap: balance;
+  }
+
+  .cta-action {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .cta-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    background: var(--butter-bright);
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .cta-btn:hover {
+    background: #ffd36d;
+    box-shadow: 5px 5px 0 #000;
+  }
+
+  .cta-btn:active {
+    box-shadow: 1px 1px 0 #000;
+  }
+
+  .cta-note {
+    color: rgba(255, 252, 244, 0.63);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding-left: 3px;
+  }
+
+  .cta-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .cta-stars :global(.star) {
+    position: absolute;
+  }
+
+  .cta-stars :global(.star--one) {
+    top: 24px;
+    right: 34px;
+    transform: rotate(8deg);
+  }
+
+  .cta-stars :global(.star--two) {
+    top: 58px;
+    right: 82px;
+    opacity: 0.7;
+  }
+
+  .cta-stars :global(.star--three) {
+    bottom: 24px;
+    right: 42%;
+    opacity: 0.62;
+    transform: rotate(14deg);
+  }
+
+  @media (max-width: 940px) {
+    .cta-panel {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .cta-copy {
+      max-width: 640px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cta-panel {
+      padding: 30px 24px 32px;
+      box-shadow: 5px 5px 0 var(--butter);
+      gap: 24px;
+    }
+
+    h2 {
+      font-size: clamp(23px, 6.8vw, 32px);
+    }
+
+    .cta-copy > p:last-child {
+      margin-top: 13px;
+      font-size: 15px;
+    }
+
+    .cta-btn {
+      padding: 10px 19px;
+      font-size: 15px;
+    }
+
+    .cta-stars :global(.star--one) {
+      top: 20px;
+      right: 24px;
+    }
+
+    .cta-stars :global(.star--two) {
+      top: 54px;
+      right: 62px;
+    }
+
+    .cta-stars :global(.star--three) {
+      display: none;
+    }
+  }
+</style>

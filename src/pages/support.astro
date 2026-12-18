@@ -1,0 +1,747 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+import PixelStar from "@/components/PixelStar.astro";
+
+const faqs = [
+  {
+    q: "某天查不到列车，怎么办？",
+    a: "分三种情况：全国本来就没有这个号码的车次；有这个车，但选的那天不开（会提示下一趟是哪天，可以一键改日期）；选的日期超出时刻表覆盖范围（会提示时刻表排到哪天，更新后能查更晚的日子）。也可以改用「按车次查找」。",
+  },
+  {
+    q: "查到的航班航线，为什么那天不一定飞？",
+    a: "航班数据记录的是每个航班号「通常」飞哪两个机场，没有日期和时刻，所以界面标为「常飞航线」。它由爱好者社区根据无线电记录整理，个别航线可能已经过时。",
+  },
+  {
+    q: "火车票的日期用什么时区？",
+    a: "一律按北京时间判断。跨日车次、中途上下车的区间都会按当天时刻表核对；保存的是你乘车区间的快照。",
+  },
+  {
+    q: "数据多久更新一次？",
+    a: "随 App 版本更新。列车时刻表一份大约覆盖三个月，超出覆盖范围后 App 会提示；建议每隔一个季度更新一次 App。",
+  },
+  {
+    q: "换手机会丢数据吗？",
+    a: "默认行程只保存在本机。开启「iCloud 同步」后，机票与火车票会存进你自己 Apple 账户的私有数据库，换设备时可以恢复，开发者读不到这些内容。",
+  },
+  {
+    q: "「命运之旅」听起来像占卜，它是吗？",
+    a: "不是。日期只用来得出一个号码，号码之后的航班、列车、时刻、站点都是真实存在的班次记录。App 里不预测、不评判，也不卖票。",
+  },
+];
+
+const title = "支持与联系 · Shaun Software";
+const description =
+  "命运之旅的支持页面：常见问题、数据说明与联系方式 support@shaunx.me。由 Shaun Software 出品。";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} structuredData={faqSchema}>
+  <div class="support-page">
+    <section class="support-hero container" aria-labelledby="support-title">
+      <p class="kicker">Support · 支持与联系</p>
+      <h1 id="support-title">支持<mark>与联系</mark></h1>
+      <p class="support-lede">用着不顺手，或者查不到某趟车，都欢迎来信。</p>
+    </section>
+
+    <div class="support-grid container">
+      <div class="support-aside">
+        <aside class="contact-card" aria-labelledby="write-title">
+          <PixelStar class="contact-star" size={22} />
+          <div class="contact-top">
+            <span class="contact-icon" aria-hidden="true">
+              <Icon name="mail" size={24} />
+            </span>
+            <span class="contact-label">Write to us</span>
+          </div>
+          <h2 id="write-title">写信给我们</h2>
+          <a class="email-ticket" href="mailto:support@shaunx.me">
+            <Icon name="mail" size={20} />
+            <span>support@shaunx.me</span>
+            <Icon name="arrow-right" size={19} />
+          </a>
+          <p class="contact-desc">
+            附带日期、车次或航班号、一张截图，会让问题查起来快很多。一般在一两天内回复。
+          </p>
+        </aside>
+
+        <aside class="publisher-card" aria-labelledby="publisher-title">
+          <p class="mini-kicker">Colophon · 出品信息</p>
+          <h2 id="publisher-title">出品方</h2>
+          <p>
+            命运之旅由
+            <a class="inline-link" href="https://endpage.net" target="_blank" rel="noopener noreferrer">
+              endpage.net
+            </a>
+            （宜宾熵析云枢网络科技有限责任公司）出品。
+          </p>
+          <p>
+            开发者：Gloridust（Ethan Zou，
+            <a class="inline-link" href="https://endpage.net" target="_blank" rel="noopener noreferrer">
+              endpage.net
+            </a>）、Shaun He。
+          </p>
+          <div class="publisher-links">
+            <a href="/privacy/">隐私政策</a>
+            <span aria-hidden="true">·</span>
+            <a href="/data/">数据来源与许可</a>
+            <span aria-hidden="true">·</span>
+            <a href="/destinyflight/#features">功能一览</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="faq-heading">
+          <h2 id="faq-title">常见问题</h2>
+          <span class="faq-count" aria-hidden="true">06 QUESTIONS</span>
+        </div>
+        <div class="faq-list">
+          {
+            faqs.map((faq, index) => (
+              <details class="faq-item" open={index === 0}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <Icon name="chevron-down" size={18} />
+                  </span>
+                </summary>
+                <p>{faq.a}</p>
+              </details>
+            ))
+          }
+        </div>
+        <p class="faq-footnote">
+          没有找到答案？直接写邮件，说明你的 iPhone 机型、系统版本和 App 版本号即可。
+        </p>
+      </section>
+    </div>
+
+    <section class="status-wrap container" aria-labelledby="status-title">
+      <div class="status-banner on-dark">
+        <div class="status-copy">
+          <p class="status-kicker">Coming soon · 上架进度</p>
+          <h2 id="status-title">它还在上架路上。</h2>
+          <p>
+            命运之旅 1.0.0 正在做上架前的最后检查。想提前了解、或者有问题要问，直接来信就好。
+          </p>
+        </div>
+        <a class="btn status-btn" href="mailto:support@shaunx.me">
+          <Icon name="mail" />
+          写信给我们
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .support-page {
+    padding-bottom: 2px;
+  }
+
+  /* ----------------------------------------------------------- Page heading */
+  .support-hero {
+    padding-top: 58px;
+    padding-bottom: 40px;
+  }
+
+  .kicker {
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(42px, 5.2vw, 68px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.045em;
+  }
+
+  .support-lede {
+    max-width: 640px;
+    margin-top: 17px;
+    color: var(--ink-soft);
+    font-size: 18px;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+
+  /* ---------------------------------------------------------- Contact + FAQ */
+  .support-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    align-items: start;
+    gap: 30px;
+  }
+
+  .support-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .contact-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 29px 28px 30px;
+    color: var(--ink);
+    background:
+      radial-gradient(rgba(25, 23, 20, 0.095) 1px, transparent 1.25px) 0 0 / 16px 16px,
+      var(--butter);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .contact-card :global(.contact-star) {
+    position: absolute;
+    z-index: -1;
+    top: 25px;
+    right: 25px;
+    transform: rotate(8deg);
+  }
+
+  .contact-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    color: var(--butter-bright);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 2px 2px 0 rgba(25, 23, 20, 0.24);
+  }
+
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.5;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .contact-card h2 {
+    margin-top: 17px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(27px, 2.6vw, 32px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  .email-ticket {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 11px 15px;
+    color: var(--butter-bright);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 rgba(25, 23, 20, 0.3);
+    font-family: var(--font-display);
+    font-size: clamp(18px, 1.65vw, 22px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    transition:
+      transform 150ms var(--ease-out),
+      box-shadow 150ms var(--ease-out),
+      background-color 150ms ease;
+  }
+
+  .email-ticket > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .email-ticket:hover {
+    background: #25221c;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 rgba(25, 23, 20, 0.3);
+  }
+
+  .email-ticket:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 rgba(25, 23, 20, 0.3);
+  }
+
+  .contact-desc {
+    margin-top: 17px;
+    color: var(--ink);
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .publisher-card {
+    padding: 24px 26px 25px;
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .mini-kicker {
+    margin-bottom: 7px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .publisher-card h2 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .publisher-card p:not(.mini-kicker) {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .inline-link {
+    color: var(--ink);
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: var(--butter-deep);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .inline-link:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  .publisher-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--dash);
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  .publisher-links a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition:
+      color 140ms ease,
+      text-decoration-color 140ms ease;
+  }
+
+  .publisher-links a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--butter-deep);
+  }
+
+  .publisher-links span {
+    color: var(--ink-faint);
+  }
+
+  /* ------------------------------------------------------------- FAQ list */
+  .faq {
+    min-width: 0;
+  }
+
+  .faq-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 13px;
+  }
+
+  .faq-heading h2 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .faq-count {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    white-space: nowrap;
+  }
+
+  .faq-list {
+    overflow: hidden;
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .faq-item {
+    border-bottom: 1.5px dashed var(--dash);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 0;
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 17px 20px;
+    color: var(--ink);
+    font-size: 15.5px;
+    font-weight: 650;
+    line-height: 1.65;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    background: rgba(253, 240, 201, 0.66);
+  }
+
+  .faq-item summary:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .faq-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 7px;
+    transition:
+      transform 200ms var(--ease-out),
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .faq-item[open] .faq-icon {
+    background: var(--butter);
+    border-color: var(--ink);
+    transform: rotate(180deg);
+  }
+
+  .faq-item p {
+    padding: 0 55px 19px 20px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.88;
+    text-wrap: pretty;
+  }
+
+  .faq-footnote {
+    margin-top: 17px;
+    padding-left: 19px;
+    color: var(--ink-muted);
+    border-left: 3px solid var(--butter);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* -------------------------------------------------------- Status banner */
+  .status-wrap {
+    margin-top: 72px;
+  }
+
+  .status-banner {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 42px;
+    overflow: hidden;
+    padding: clamp(30px, 4vw, 46px) clamp(25px, 4.5vw, 52px);
+    color: var(--paper-bright);
+    background-color: var(--ink);
+    background-image:
+      radial-gradient(rgba(255, 252, 244, 0.09) 1px, transparent 1.3px),
+      linear-gradient(135deg, rgba(247, 188, 52, 0.07), transparent 48%);
+    background-size: 19px 19px, 100% 100%;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: 6px 6px 0 var(--butter);
+  }
+
+  .status-copy {
+    max-width: 660px;
+  }
+
+  .status-kicker {
+    margin-bottom: 10px;
+    color: var(--butter-bright);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .status-banner h2 {
+    color: var(--paper-bright);
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+  }
+
+  .status-copy > p:last-child {
+    margin-top: 11px;
+    color: rgba(255, 252, 244, 0.78);
+    font-size: 16px;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .status-btn {
+    flex: none;
+    padding: 11px 24px;
+    font-size: 15px;
+    background: var(--butter-bright);
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .status-btn:hover {
+    background: #ffd36d;
+    box-shadow: 5px 5px 0 #000;
+  }
+
+  .status-btn:active {
+    box-shadow: 1px 1px 0 #000;
+  }
+
+  /* ------------------------------------------------------------ Responsive */
+  @media (max-width: 980px) {
+    .support-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .support-aside {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 24px;
+    }
+
+    .contact-card,
+    .publisher-card {
+      height: 100%;
+    }
+
+    .faq {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .status-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 23px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .support-hero {
+      padding-top: 36px;
+      padding-bottom: 28px;
+    }
+
+    .kicker {
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+
+    h1 {
+      font-size: clamp(39px, 11vw, 52px);
+    }
+
+    .support-lede {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .support-grid {
+      gap: 28px;
+    }
+
+    .support-aside {
+      display: flex;
+      gap: 20px;
+    }
+
+    .contact-card {
+      padding: 24px 22px 25px;
+      box-shadow: 4px 4px 0 var(--ink);
+      max-width: none;
+    }
+
+    .contact-card :global(.contact-star) {
+      top: 22px;
+      right: 20px;
+    }
+
+    .contact-card h2 {
+      margin-top: 15px;
+      font-size: 28px;
+    }
+
+    .email-ticket {
+      gap: 8px;
+      margin-top: 13px;
+      padding: 10px 12px;
+      font-size: 19px;
+      box-shadow: 2.5px 2.5px 0 rgba(25, 23, 20, 0.3);
+    }
+
+    .contact-desc {
+      margin-top: 15px;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .publisher-card {
+      padding: 22px 21px 23px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .publisher-card p:not(.mini-kicker) {
+      font-size: 14px;
+    }
+
+    .faq-heading h2 {
+      font-size: 24px;
+    }
+
+    .faq-list {
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .faq-item summary {
+      gap: 12px;
+      padding: 15px 16px;
+      font-size: 15px;
+    }
+
+    .faq-icon {
+      width: 26px;
+      height: 26px;
+    }
+
+    .faq-item p {
+      padding: 0 20px 17px;
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    .faq-footnote {
+      padding-left: 14px;
+      font-size: 12.5px;
+    }
+
+    .status-wrap {
+      margin-top: 54px;
+    }
+
+    .status-banner {
+      gap: 21px;
+      padding: 28px 23px 30px;
+      box-shadow: 5px 5px 0 var(--butter);
+    }
+
+    .status-banner h2 {
+      font-size: clamp(26px, 7.6vw, 32px);
+    }
+
+    .status-copy > p:last-child {
+      margin-top: 9px;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .status-btn {
+      padding: 10px 20px;
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 370px) {
+    .contact-card {
+      padding-inline: 19px;
+    }
+
+    .email-ticket {
+      font-size: 17px;
+      padding-inline: 10px;
+    }
+
+    .email-ticket > :global(svg:last-child) {
+      display: none;
+    }
+  }
+</style>

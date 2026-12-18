@@ -1,0 +1,98 @@
+---
+import ContactCta from "@/components/ContactCta.astro";
+import ProductData from "@/components/product/ProductData.astro";
+import ProductFeatures from "@/components/product/ProductFeatures.astro";
+import ProductHero from "@/components/product/ProductHero.astro";
+import ProductScreens from "@/components/product/ProductScreens.astro";
+import ProductSteps from "@/components/product/ProductSteps.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const title = "命运之旅 DestinyFlight · Shaun Software";
+const description =
+  "命运之旅（DestinyFlight）：把生日或纪念日变成一个号码，找到同号的真实航班与列车。数据随 App 安装，全程离线，无账号、无广告、无第三方统计。由 Shaun Software 出品。";
+const ogImageAlt = "命运之旅 DestinyFlight：把重要的日子，变成一段真实的旅程。";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "命运之旅 DestinyFlight",
+  url: "https://shaunx.me/destinyflight/",
+  image: "https://shaunx.me/images/app-icon.png",
+  operatingSystem: "iOS",
+  applicationCategory: "TravelApplication",
+  softwareVersion: "1.0.0",
+  inLanguage: ["zh-CN", "en"],
+  description,
+  publisher: {
+    "@type": "Organization",
+    name: "Shaun Software",
+    url: "https://shaunx.me/",
+  },
+  author: [
+    { "@type": "Person", name: "Shaun He" },
+    { "@type": "Person", name: "Gloridust", alternateName: "Ethan Zou" },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og-destinyflight.jpg"
+  ogImageAlt={ogImageAlt}
+  structuredData={structuredData}
+>
+  <ProductHero />
+  <ProductSteps />
+  <ProductFeatures />
+  <ProductScreens />
+  <ProductData />
+
+  <div class="product-contact container">
+    <ContactCta />
+  </div>
+</BaseLayout>
+
+<script>
+  // Progressive enhancement: static posters stay tiny and calm until a visitor
+  // explicitly asks to watch the real screen recording. No autoplay.
+  const frames = document.querySelectorAll<HTMLElement>("[data-demo]");
+
+  for (const frame of frames) {
+    const button = frame.querySelector<HTMLButtonElement>("[data-demo-toggle]");
+    const image = frame.querySelector<HTMLImageElement>("[data-demo-img]");
+    const gif = frame.dataset.gif;
+    const poster = frame.dataset.poster;
+
+    if (!button || !image || !gif || !poster) continue;
+
+    const label = button.querySelector<HTMLElement>("[data-demo-text]");
+    const idleLabel = label?.textContent?.trim() || "播放";
+    let playing = false;
+
+    const render = () => {
+      frame.classList.toggle("is-playing", playing);
+      button.setAttribute("aria-pressed", String(playing));
+      if (label) label.textContent = playing ? "暂停" : idleLabel;
+      image.src = playing ? gif : poster;
+    };
+
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      playing = !playing;
+      render();
+    });
+  }
+</script>
+
+<style>
+  .product-contact {
+    margin-top: 76px;
+  }
+
+  @media (max-width: 720px) {
+    .product-contact {
+      margin-top: 56px;
+    }
+  }
+</style>

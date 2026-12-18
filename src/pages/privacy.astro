@@ -1,0 +1,131 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/document.css";
+
+const title = "隐私政策 · Shaun Software";
+const description =
+  "命运之旅隐私政策：不需要账号，开发者没有服务器；日期、行程和数据都留在你的设备与你自己 Apple 账户的私有 iCloud 数据库里。";
+
+const sections = [
+  { id: "birthday", label: "生日和纪念日" },
+  { id: "trips", label: "行程和车票" },
+  { id: "data", label: "航班和列车数据" },
+  { id: "maps", label: "Apple 地图" },
+  { id: "permissions", label: "相机、照片和日历" },
+  { id: "not-do", label: "本 App 不做的事" },
+  { id: "delete", label: "删除数据" },
+  { id: "children", label: "儿童" },
+  { id: "updates", label: "政策更新" },
+  { id: "contact", label: "联系方式" },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="doc-hero container">
+    <p class="kicker">Privacy · 隐私政策</p>
+    <h1 class="doc-title"><mark>隐私</mark>政策</h1>
+    <p class="doc-lede">
+      不需要账号，开发者没有服务器。这页说明 App 会用到哪些信息、存在哪里。
+    </p>
+    <ul class="doc-badges" aria-label="隐私要点">
+      <li class="doc-badge">不需要账号</li>
+      <li class="doc-badge">无广告、无第三方统计</li>
+      <li class="doc-badge">默认只存本机</li>
+    </ul>
+  </div>
+
+  <div class="doc-layout container">
+    <nav class="doc-toc" aria-label="隐私政策目录">
+      <p class="toc-title">本页内容</p>
+      <ol class="toc-list">
+        {
+          sections.map((section, index) => (
+            <li>
+              <a href={`#${section.id}`}>
+                <span class="toc-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span>{section.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <article class="doc-card legal-body" aria-label="隐私政策正文">
+      <p class="doc-meta">生效日期：2026 年 12 月 16 日 · App 内「设置 → 关于 → 隐私政策」显示同样的内容。</p>
+
+      <p>
+        命运之旅（Destiny Flight，以下称「本 App」）由 Shaun Software（Shaun He、Gloridust，Ethan Zou，
+        <a href="https://endpage.net" target="_blank" rel="noopener noreferrer">endpage.net</a>）开发。本
+        App 不需要注册账号，开发者也没有自己的服务器。本政策说明本 App 会用到哪些信息、这些信息存在哪里。
+      </p>
+
+      <h2 id="birthday"><span class="sec-no" aria-hidden="true">01</span>生日和纪念日</h2>
+      <p>你输入的日期只在本机用来算出号码、查找航班和列车，不会发送到任何地方。</p>
+
+      <h2 id="trips"><span class="sec-no" aria-hidden="true">02</span>行程和车票</h2>
+      <p>你保存的机票、火车票、座位、票价、备注和照片都保存在本机。</p>
+      <p>
+        开启「iCloud 同步」后，这些记录会存进你自己 Apple 账户的私有 iCloud
+        数据库，由 Apple 按其隐私政策保管。开发者无法读取。
+      </p>
+
+      <h2 id="data"><span class="sec-no" aria-hidden="true">03</span>航班和列车数据</h2>
+      <p>
+        航线、列车时刻表、机场和车站资料都随 App 安装。揭晓和查找班次都在本机完成，不会发送你查找的号码或日期。
+      </p>
+
+      <h2 id="maps"><span class="sec-no" aria-hidden="true">04</span>Apple 地图</h2>
+      <ul>
+        <li>路线地图的底图由 Apple 地图加载，你的设备会向 Apple 请求地图图块。</li>
+        <li>
+          添加机票时搜索机场，或显示部分机场所在城市的名称时，会把机场代码或你输入的机场名称发给
+          Apple 地图查询。
+        </li>
+      </ul>
+      <p>这些请求按 Apple 的隐私政策处理，不包含你的日期或行程。本 App 不读取你的位置。</p>
+
+      <h2 id="permissions"><span class="sec-no" aria-hidden="true">05</span>相机、照片和日历</h2>
+      <ul>
+        <li>
+          <strong>相机和照片</strong>：只在你主动拍照或选择照片时使用，用来保存纸质飞行日志，或从截图中识别航班信息。文字识别在本机完成，图片不会上传。
+        </li>
+        <li><strong>保存图片</strong>：只在你把分享卡片保存到相册时使用。</li>
+        <li>
+          <strong>日历</strong>：只在你开启「日历同步」时使用。本 App 只写入你选择的行程，不读取你已有的日程。
+        </li>
+      </ul>
+      <p>这些权限都可以随时在系统设置里关闭。</p>
+
+      <h2 id="not-do"><span class="sec-no" aria-hidden="true">06</span>本 App 不做的事</h2>
+      <ul>
+        <li>没有广告，没有第三方统计或崩溃收集 SDK</li>
+        <li>不跨 App 或网站追踪你</li>
+        <li>不收集身份证号、护照号、设备指纹或支付信息</li>
+        <li>不出售、不共享任何个人信息</li>
+      </ul>
+
+      <h2 id="delete"><span class="sec-no" aria-hidden="true">07</span>删除数据</h2>
+      <ul>
+        <li>在「我的行程」里删除记录，或者卸载本 App，就会删除本机数据。</li>
+        <li>iCloud 中的数据可以在「设置 → Apple 账户 → iCloud → 管理储存空间」中删除。</li>
+      </ul>
+
+      <h2 id="children"><span class="sec-no" aria-hidden="true">08</span>儿童</h2>
+      <p>本 App 不面向 13 岁以下儿童，也不会有意收集儿童的个人信息。</p>
+
+      <h2 id="updates"><span class="sec-no" aria-hidden="true">09</span>政策更新</h2>
+      <p>政策有变化时，会更新本页和 App 内的说明，并修改上方的生效日期。</p>
+
+      <h2 id="contact"><span class="sec-no" aria-hidden="true">10</span>联系方式</h2>
+      <p>如有问题，请发邮件至 <a href="mailto:support@shaunx.me">support@shaunx.me</a>。</p>
+
+      <hr />
+      <p class="doc-endnote">
+        关于航班、列车和地图数据的来源与许可，见
+        <a href="/data/">数据来源与许可</a>。遇到使用问题，可以查看
+        <a href="/support/">支持与联系</a>。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,611 @@
+---
+import ContactCta from "@/components/ContactCta.astro";
+import Icon from "@/components/Icon.astro";
+import PixelStar from "@/components/PixelStar.astro";
+import { apps } from "@/data/apps";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const principles = [
+  {
+    no: "NOTE 01",
+    icon: "route" as const,
+    title: "真实，比玄学有趣。",
+    body: "航班与列车来自公开、可追溯的班表。不是占卜，也不编故事；每个结果都标清来源与边界。",
+  },
+  {
+    no: "NOTE 02",
+    icon: "shield" as const,
+    title: "你的数据，留在你手里。",
+    body: "不需要账号，没有广告，也没有第三方统计。记录默认只保存在本机；开启 iCloud 同步，也只进你自己的私有数据库。",
+  },
+  {
+    no: "NOTE 03",
+    icon: "star" as const,
+    title: "小工具，也可以有点好玩。",
+    body: "一个日期、一串数字、一段真实旅程。我们想把日常里的小工具，做得让人愿意多看一眼。",
+  },
+];
+
+const title = "Shaun Software · 独立软件工作室";
+const description =
+  "Shaun Software 是一间独立软件工作室，做数据留在你自己设备上的 App。首款作品命运之旅 DestinyFlight，把一个重要的日子变成一段真实的旅程。";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Shaun Software",
+    url: "https://shaunx.me/",
+    inLanguage: "zh-CN",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Shaun Software 应用",
+    itemListElement: apps.map((app, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${app.name} ${app.english}`,
+      url: new URL(app.href, "https://shaunx.me").href,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} structuredData={structuredData}>
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">给日常做点<br /><mark>有趣的 App</mark>。</h1>
+      <p class="hero-lede">这里是 Shaun Software，一间独立软件工作室。</p>
+    </div>
+    <div class="hero-art">
+      <img
+        src="/images/desk.png"
+        alt="一台屏幕上有笑脸的复古像素电脑，桌上还摆着盆栽和冒着热气的咖啡"
+        width="194"
+        height="112"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section id="apps" class="apps container" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="section-rule"><Icon name="grid" />我们的应用</h2>
+    <div class="app-list">
+      {
+        apps.map((app) => {
+          const titleId = `app-title-${app.english.toLowerCase()}`;
+          return (
+            <article class="app-card" aria-labelledby={titleId}>
+              <div class="app-info">
+                <div class="app-identity">
+                  <img
+                    class="app-icon"
+                    src={app.icon}
+                    alt={`${app.name} App 图标`}
+                    width="76"
+                    height="76"
+                    loading="lazy"
+                  />
+                  <div class="app-names">
+                    <h3 id={titleId}>{app.name}</h3>
+                    <span class="app-english" lang="en">
+                      {app.english}
+                    </span>
+                  </div>
+                </div>
+                <p class="app-desc">{app.description}</p>
+                <div class="app-row">
+                  <a class="btn app-btn" href={app.href} aria-label={`了解更多关于${app.name}的信息`}>
+                    了解更多
+                  </a>
+                  <span class="app-status">{app.status}</span>
+                </div>
+              </div>
+              <img
+                class="app-scene"
+                src={app.art}
+                alt={app.artAlt}
+                width="276"
+                height="158"
+                loading="lazy"
+              />
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section id="studio" class="studio container" aria-labelledby="studio-title">
+    <h2 id="studio-title" class="section-rule"><PixelStar size={25} />我们在意的事</h2>
+    <div class="studio-intro">
+      <h3>一间小工作室，<br /><mark>认真做点小东西。</mark></h3>
+      <p>
+        Shaun Software 是一间独立软件工作室。我们做数据留在你自己设备上的
+        App：有一点好玩，也足够可靠。
+      </p>
+    </div>
+    <ul class="notes-grid">
+      {
+        principles.map((note) => (
+          <li>
+            <article class="note-card">
+              <div class="note-top">
+                <span class="note-icon" aria-hidden="true">
+                  <Icon name={note.icon} size={23} />
+                </span>
+                <span class="note-no">{note.no}</span>
+              </div>
+              <h4>{note.title}</h4>
+              <p>{note.body}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="home-contact container">
+    <ContactCta />
+  </div>
+</BaseLayout>
+
+<style>
+  /* ---------------------------------------------------------------- Hero */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 56px 1% 64px 0;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero h1 {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(44px, 5.2vw, 72px);
+    font-weight: 850;
+    line-height: 1.22;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-lede {
+    margin-top: 22px;
+    color: var(--ink-soft);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .hero-art {
+    flex: 0 0 43%;
+    width: 43%;
+    padding-top: 6px;
+  }
+
+  .hero-art img {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    animation: desk-bob 5.6s steps(4, end) infinite;
+    transform-origin: center bottom;
+  }
+
+  @keyframes desk-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* ---------------------------------------------------------------- Apps */
+  .apps {
+    scroll-margin-top: 104px;
+  }
+
+  .app-list {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+  }
+
+  .app-card {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    margin: 0;
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .app-info {
+    display: flex;
+    flex: 0 0 52%;
+    flex-direction: column;
+    justify-content: center;
+    align-self: center;
+    width: 52%;
+    padding: 38px 4%;
+  }
+
+  .app-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .app-icon {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    border-radius: 21%;
+  }
+
+  .app-names {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .app-names h3 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .app-english {
+    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 450;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+  }
+
+  .app-desc {
+    margin: 20px 0 25px;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .app-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .app-btn {
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .app-status {
+    white-space: nowrap;
+  }
+
+  .app-scene {
+    display: block;
+    flex: 0 0 48%;
+    align-self: stretch;
+    width: 48%;
+    min-height: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    object-position: center;
+    border-left: 2px solid var(--ink);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* ------------------------------------------------------------- The studio */
+  .studio {
+    margin-top: 68px;
+  }
+
+  .studio-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 56px;
+    margin-bottom: 32px;
+  }
+
+  .studio-intro h3 {
+    flex: 1 1 auto;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.5vw, 44px);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.03em;
+  }
+
+  .studio-intro > p {
+    flex: 0 1 360px;
+    margin-bottom: 3px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.9;
+    text-wrap: pretty;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .note-card {
+    height: 100%;
+    padding: 26px 25px 29px;
+    background: var(--paper-bright);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 180ms var(--ease-out),
+      box-shadow 180ms var(--ease-out);
+  }
+
+  .note-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  .note-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .note-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    color: var(--ink);
+    background: var(--butter);
+    border: 2px solid var(--ink);
+    border-radius: 9px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .note-no {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .note-card h4 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .note-card p {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .home-contact {
+    margin-top: 72px;
+  }
+
+  /* ------------------------------------------------------------ Responsive */
+  @media (max-width: 1024px) {
+    .note-card {
+      padding: 24px 22px 27px;
+    }
+
+    .note-card h4 {
+      font-size: 22px;
+    }
+
+    .note-card p {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .studio-intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .studio-intro > p {
+      flex: none;
+      max-width: 540px;
+      margin-bottom: 0;
+    }
+
+    .notes-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .note-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 20px;
+      padding: 25px 26px 27px;
+    }
+
+    .note-top {
+      grid-row: 1 / span 2;
+      align-self: start;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0;
+    }
+
+    .note-card h4 {
+      font-size: 23px;
+    }
+
+    .note-card p {
+      margin-top: 7px;
+      font-size: 15.5px;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .hero-lede {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      flex-direction: column;
+      gap: 24px;
+      padding: 42px 0 32px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 10.9vw, 54px);
+    }
+
+    .hero-lede {
+      margin-top: 15px;
+      font-size: 16px;
+      text-wrap: balance;
+    }
+
+    .hero-art {
+      flex: none;
+      width: min(88%, 345px);
+      padding-top: 0;
+    }
+
+    .app-list {
+      gap: 32px;
+    }
+
+    .app-card {
+      flex-direction: column;
+    }
+
+    .app-info {
+      flex: none;
+      align-self: stretch;
+      width: 100%;
+      padding: 25px 7% 26px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+    }
+
+    .app-identity {
+      gap: 15px;
+    }
+
+    .app-names h3 {
+      font-size: 25px;
+    }
+
+    .app-english {
+      font-size: 16px;
+    }
+
+    .app-desc {
+      margin: 16px 0 20px;
+      font-size: 16px;
+    }
+
+    .app-row {
+      gap: 10px 15px;
+    }
+
+    .app-btn {
+      font-size: 14px;
+    }
+
+    .app-scene {
+      flex: none;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: 276 / 158;
+      border-top: 2px solid var(--ink);
+      border-left: 0;
+    }
+
+    .studio {
+      margin-top: 52px;
+    }
+
+    .studio-intro h3 {
+      font-size: clamp(29px, 8.2vw, 36px);
+    }
+
+    .studio-intro > p {
+      font-size: 15.5px;
+    }
+
+    .home-contact {
+      margin-top: 56px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .note-card {
+      display: block;
+      padding: 23px 23px 25px;
+    }
+
+    .note-top {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .note-card h4 {
+      font-size: 24px;
+    }
+
+    .note-card p {
+      margin-top: 9px;
+      font-size: 15.5px;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuild with `npm run build`)
+dist/
+.astro/
+
+# Local deployment metadata
+.vercel/
+.netlify/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+
+# Test and design-review artifacts
+.artifacts/
+test-results/
+playwright-report/
+*.log
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,183 @@
+---
+import Icon from "./Icon.astro";
+
+const pathname = Astro.url.pathname;
+const navItems = [
+  { label: "应用", href: "/#apps", current: false },
+  { label: "支持", href: "/support/", current: pathname === "/support/" },
+  { label: "隐私政策", href: "/privacy/", current: pathname === "/privacy/" },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Shaun Software 首页">
+      <img
+        src="/logo-black.png"
+        alt="Shaun Software"
+        width="1718"
+        height="141"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      {
+        navItems.map((item) => (
+          <a
+            class="nav-link"
+            href={item.href}
+            aria-current={item.current ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a class="btn contact-btn" href="mailto:support@shaunx.me">
+        <Icon name="mail" />
+        <span>联系我们</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(246, 241, 229, 0.94);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(12px) saturate(1.08);
+    backdrop-filter: blur(12px) saturate(1.08);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 92px;
+  }
+
+  .brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    padding: 6px 0;
+    border-radius: 4px;
+  }
+
+  .brand img {
+    display: block;
+    width: 236px;
+    height: auto;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .nav-link {
+    position: relative;
+    padding: 6px 0;
+    transition: color 140ms ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--butter-deep);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .contact-btn {
+    gap: 9px;
+  }
+
+  .contact-btn :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 850px) {
+    .site-nav {
+      gap: 22px;
+    }
+
+    .header-inner {
+      gap: 16px;
+    }
+
+    .brand img {
+      width: 210px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .header-inner {
+      height: 72px;
+    }
+
+    .brand {
+      padding: 4px 0;
+    }
+
+    .brand img {
+      width: 165px;
+    }
+
+    .site-nav {
+      gap: 0;
+    }
+
+    .nav-link {
+      display: none;
+    }
+
+    .contact-btn {
+      padding: 7px 13px;
+      font-size: 14px;
+      gap: 7px;
+    }
+
+    .contact-btn :global(svg) {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  @media (max-width: 365px) {
+    .brand img {
+      width: 142px;
+    }
+
+    .contact-btn {
+      padding: 6px 9px;
+      gap: 5px;
+      font-size: 13px;
+    }
+  }
+</style>
