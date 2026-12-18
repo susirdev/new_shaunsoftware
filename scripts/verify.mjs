@@ -322,23 +322,63 @@ for (const viewport of viewports) {
 
 // ----------------------------------------------------- Brand asset invariants
 {
-  // The two original English pixel wordmarks and the supplied source logo must stay byte-identical.
+  // The two original English pixel wordmarks and official Smiley Sans font stay byte-identical.
   const expected = {
     "public/logo-black.png": "40b1d986327dec3eb30354ee38fe6566b113d80f8b26dca38617de13c5c6b889",
     "public/logo-white.png": "4e90a73804cc9acd1201ea00543e2049ac4d22168d2bf6cf786130ee60e5f7d7",
-    "src/assets/brand/logo-cn.source.svg": "b6f2ef5b8fd4f62c4efa6c4ebc41c51ce04c3df932f5aa3f6fedc0954fe99e40",
+    "public/fonts/SmileySans-Oblique.woff2": "731f22973349404b15a88a99ef3b5dd4104c0965c23b7e485c1f11e84fea99e2",
   };
   for (const [file, sha] of Object.entries(expected)) {
     const actual = createHash("sha256").update(readFileSync(join(root, file))).digest("hex");
     check(actual === sha, `${file}: original logo bytes changed`);
   }
-  for (const file of ["public/logo-cn.svg", "public/fonts/SmileySans-Oblique.woff2", "public/fonts/SmileySans-LICENSE.txt"]) {
+  for (const file of ["public/fonts/SmileySans-LICENSE.txt", "README.md"]) {
     check(existsSync(join(root, file)), `brand asset missing: ${file}`);
   }
-  const outlined = readFileSync(join(root, "public/logo-cn.svg"), "utf8");
-  check(!outlined.includes("<text"), "production Chinese logo must be outlined, not depend on installed fonts");
-  check(outlined.includes("<path"), "production Chinese logo is incomplete");
-  record("Brand: English logos and source artwork untouched; Chinese Smiley Sans logo ready", true);
+  // The supplied orbit badge was retired by the owner. Brand is now plain Smiley Sans text.
+  for (const retired of ["public/logo-cn.svg", "src/assets/brand/logo-cn.source.svg", "scripts/outline_logo.py"]) {
+    check(!existsSync(join(root, retired)), `retired badge asset should be removed: ${retired}`);
+  }
+  const homeHtml = await (await fetch(base + "/")).text();
+  check(!homeHtml.includes("logo-cn"), "header must not reference the retired badge");
+
+  for (const width of [1440, 390]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(base + "/", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const brand = await page.locator(".brand").evaluate((link, viewportWidth) => {
+      const cn = link.querySelector(".brand-cn");
+      const en = link.querySelector(".brand-en");
+      const style = getComputedStyle(cn);
+      const cnBox = cn.getBoundingClientRect();
+      const enBox = en.getBoundingClientRect();
+      return {
+        text: cn.textContent?.trim(),
+        family: style.fontFamily,
+        loaded: document.fonts.check(`30px "Smiley Sans"`),
+        visible: cnBox.width > 0 && cnBox.height > 0 && enBox.width > 0 && enBox.height > 0,
+        stacked: viewportWidth <= 760,
+        enLeft: enBox.left,
+        enRight: enBox.right,
+        enTop: enBox.top,
+        enBottom: enBox.bottom,
+        cnLeft: cnBox.left,
+        cnTop: cnBox.top,
+        sameRow: Math.abs((enBox.top + enBox.bottom) / 2 - (cnBox.top + cnBox.bottom) / 2) < 22,
+      };
+    }, width);
+    check(brand.text === "银河几何科技", `${width}px: Chinese brand text missing`);
+    check(brand.family.includes("Smiley Sans") && brand.loaded, `${width}px: Chinese brand is not using loaded Smiley Sans`);
+    check(brand.visible, `${width}px: both English logo and Chinese wordmark must be visible`);
+    if (width === 1440) {
+      check(brand.cnLeft > brand.enRight && brand.sameRow, "desktop: Chinese wordmark should sit directly beside the English logo");
+    } else {
+      check(brand.stacked && brand.cnTop >= brand.enBottom, "mobile: bilingual lockup should stack cleanly");
+    }
+    await context.close();
+  }
+  record("Brand: original English logos untouched; 得意黑 name sits beside the mark, retired badge removed", true);
 }
 
 await browser.close();

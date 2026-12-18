@@ -20,14 +20,7 @@ const navItems = [
         height="141"
         fetchpriority="high"
       />
-      <img
-        class="brand-cn"
-        src="/logo-cn.svg"
-        alt="银河几何科技"
-        width="640"
-        height="220"
-        fetchpriority="high"
-      />
+      <span class="brand-cn" lang="zh-CN">银河几何科技</span>
     </a>
 
     <nav class="site-nav" aria-label="主导航">
@@ -88,8 +81,13 @@ const navItems = [
   .brand-cn {
     display: block;
     flex: none;
-    width: auto;
-    height: 52px;
+    color: var(--ink);
+    font-family: var(--font-smiley);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
   }
 
   .site-nav {
@@ -140,13 +138,14 @@ const navItems = [
     height: 18px;
   }
 
-  @media (max-width: 850px) {
-    .site-nav {
-      gap: 22px;
-    }
-
+  /* Between desktop and phone the two-language lockup tightens first. */
+  @media (max-width: 1020px) {
     .header-inner {
       gap: 16px;
+    }
+
+    .site-nav {
+      gap: 24px;
     }
 
     .brand {
@@ -154,11 +153,33 @@ const navItems = [
     }
 
     .brand-en {
-      width: 180px;
+      width: 182px;
     }
 
     .brand-cn {
-      height: 40px;
+      font-size: 28px;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .site-nav {
+      gap: 22px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .site-nav {
+      gap: 16px;
+    }
+
+    .brand-en {
+      width: 174px;
+    }
+
+    .brand-cn {
+      font-size: 27px;
+      letter-spacing: 0.015em;
     }
   }
 
@@ -168,16 +189,20 @@ const navItems = [
     }
 
     .brand {
-      gap: 0;
-      padding: 4px 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 3px 0;
     }
 
     .brand-en {
-      display: none;
+      width: 152px;
     }
 
     .brand-cn {
-      height: 52px;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.025em;
     }
 
     .site-nav {
@@ -201,8 +226,13 @@ const navItems = [
   }
 
   @media (max-width: 365px) {
+    .brand-en {
+      width: 126px;
+    }
+
     .brand-cn {
-      height: 46px;
+      font-size: 27px;
+      letter-spacing: 0.015em;
     }
 
     .contact-btn {

@@ -21,17 +21,13 @@
 
 - **中文品牌名：银河几何科技。** 所有面向中文访客的正文、标题、描述、manifest、结构化数据与分享图都已更新；英文名 `Shaun Software` 仅保留为英文标识、英文 alt、`alternateName` 与软件名 `Shaun Software` 的出处说明。法律主体、开发者署名、邮箱 `support@shaunx.me` 与域名不在此次改名范围内，保持原文。
 - **英文像素字标不改。** [黑色字标](public/logo-black.png) 与 [白色字标](public/logo-white.png) 与原站逐字节一致，校验值记录在 [verify.mjs](scripts/verify.mjs) 中。
-- **新增中文标识。** 设计源文件取自 `D:\Dev\logo\logo.svg`，原样保存在 [logo-cn.source.svg](src/assets/brand/logo-cn.source.svg)。中文主标题与英文副标题使用得意黑 Smiley Sans Oblique。生产版本 [logo-cn.svg](public/logo-cn.svg) 将两段文字转为轮廓路径，不依赖访客设备是否安装字体，放大不会失真。
-- **得意黑字体。** 使用官方 v2.0.1 发布包（`https://atelier-anchor.com/downloads/smiley-sans-v2.0.1.zip`）中的 `SmileySans-Oblique.ttf.woff2`，以 `Smiley Sans` 自托管于 [fonts](public/fonts)，用于中文标识与页脚品牌签名。许可见 [SmileySans-LICENSE.txt](public/fonts/SmileySans-LICENSE.txt)（SIL OFL 1.1）。官方字体文件未被修改。
+- **中文品牌名直接用得意黑排版。** 页头不再使用额外的图形徽章：在原来的英文像素字标 `SHAUN SOFTWARE` 右侧，直接用得意黑活字排出「银河几何科技」。页脚品牌签名与两张分享图也采用同样的活字处理。
+- **得意黑字体。** 使用官方 v2.0.1 发布包（`https://atelier-anchor.com/downloads/smiley-sans-v2.0.1.zip`）中的 `SmileySans-Oblique.ttf.woff2`，以 `Smiley Sans` 自托管于 [fonts](public/fonts)，用于页头中文名、页脚品牌签名和分享图。许可见 [SmileySans-LICENSE.txt](public/fonts/SmileySans-LICENSE.txt)（SIL OFL 1.1）。官方字体文件未被修改。
 - 西文字体 Bricolage Grotesque、Inter 同样自托管，各自许可见 [fonts](public/fonts)。站点不请求 Google Fonts 或任何第三方字体 CDN。
 
-页头在桌面与平板并排展示英文像素字标和中文标识；在窄屏以中文标识为主，保证 320px 宽度下也与「联系我们」按钮互不挤压。页脚用得意黑显示中文品牌名。中英文品牌关系同时写入首页与产品页 JSON-LD 的 `alternateName`。
+页头在桌面与平板让得意黑写的「银河几何科技」紧挨着英文像素字标右侧，垂直居中；手机上两者收成紧凑的上下两行，保证 320px 宽度下仍同时可见，也不与「联系我们」按钮挤压。页脚用得意黑显示中文品牌名。中英文品牌关系同时写入首页与产品页 JSON-LD 的 `alternateName`。
 
-重新生成中文字标轮廓（需 Python 3、`pip install fonttools brotli`）：
-
-```bash
-python scripts/outline_logo.py
-```
+> 品牌迭代记录：曾尝试把 `D:\Dev\logo\logo.svg` 的深色星轨徽章放进页头，但项目所有者确认该图形不好看，已彻底撤下。当前仓库、构建产物和分享图均不再包含该徽章或其轮廓文件，只有得意黑文字与原有英文像素字标。
 
 ## 开发
 
@@ -87,17 +83,14 @@ public/                 直接发布的静态资源
   shots/                GIF 与 WebP 静态海报
   logo-black.png        原英文黑色像素字标（未改）
   logo-white.png        原英文白色像素字标（未改）
-  logo-cn.svg           新中文标识（轮廓化，自包含）
   og*.jpg               品牌分享卡片
 src/
-  assets/brand/         中文标识设计源文件
   components/           Header、Footer、CTAs、图标、产品区块
   data/apps.ts          应用清单
   layouts/BaseLayout    SEO、JSON-LD、全局框架
   pages/                页面与产品站
   styles/               全局设计 token 与文档排版
 scripts/
-  outline_logo.py       字体轮廓化构建脚本
   generate-og.mjs       品牌分享图生成
   verify.mjs            浏览器回归与无障碍检查
 docs/                   部署说明、截图
@@ -105,4 +98,4 @@ docs/                   部署说明、截图
 
 ## 素材出处
 
-英文品牌字标、应用图标、真机界面截图与 App 文案来自 `D:\Dev\shaunxsoftwave`；像素桌面、旅行场景来自其 `demo\shaunx.me`；新的中文星轨标识来自 `D:\Dev\logo\logo.svg`，字体来自 atelierAnchor 的官方得意黑 v2.0.1。原项目的 GPL 许可证未被用于新仓库的代码授权；新仓库代码与第三方字体许可各自独立，发布前如需为代码选择许可证请由项目所有者决定。
+英文品牌字标、应用图标、真机界面截图与 App 文案来自 `D:\Dev\shaunxsoftwave`；像素桌面、旅行场景来自其 `demo\shaunx.me`；中文字体来自 atelierAnchor 的官方得意黑 v2.0.1。`D:\Dev\logo\logo.svg` 的徽章未被最终版本采用，最终站内只保留原英文像素字标与得意黑中文品牌名。原项目的 GPL 许可证未被用于新仓库的代码授权；新仓库代码与第三方字体许可各自独立，发布前如需为代码选择许可证请由项目所有者决定。

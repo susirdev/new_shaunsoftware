@@ -20,7 +20,7 @@
 }
 
 /* 得意黑 Smiley Sans — official v2.0.1 release, SIL OFL 1.1.
-   Used for the Chinese brand signature; the supplied logo is also outlined. */
+   Used as live text for the Chinese brand name beside the English pixel wordmark. */
 @font-face {
   font-family: "Smiley Sans";
   src: url("/fonts/SmileySans-Oblique.woff2") format("woff2");
