@@ -11,12 +11,21 @@ const navItems = [
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="Shaun Software 首页">
+    <a class="brand" href="/" aria-label="银河几何科技（Shaun Software）首页">
       <img
+        class="brand-en"
         src="/logo-black.png"
         alt="Shaun Software"
         width="1718"
         height="141"
+        fetchpriority="high"
+      />
+      <img
+        class="brand-cn"
+        src="/logo-cn.svg"
+        alt="银河几何科技"
+        width="640"
+        height="220"
         fetchpriority="high"
       />
     </a>
@@ -64,14 +73,23 @@ const navItems = [
     display: inline-flex;
     flex: none;
     align-items: center;
+    gap: 16px;
     padding: 6px 0;
     border-radius: 4px;
   }
 
-  .brand img {
+  .brand-en {
     display: block;
+    flex: none;
     width: 236px;
     height: auto;
+  }
+
+  .brand-cn {
+    display: block;
+    flex: none;
+    width: auto;
+    height: 52px;
   }
 
   .site-nav {
@@ -131,8 +149,16 @@ const navItems = [
       gap: 16px;
     }
 
-    .brand img {
-      width: 210px;
+    .brand {
+      gap: 11px;
+    }
+
+    .brand-en {
+      width: 180px;
+    }
+
+    .brand-cn {
+      height: 40px;
     }
   }
 
@@ -142,11 +168,16 @@ const navItems = [
     }
 
     .brand {
+      gap: 0;
       padding: 4px 0;
     }
 
-    .brand img {
-      width: 165px;
+    .brand-en {
+      display: none;
+    }
+
+    .brand-cn {
+      height: 52px;
     }
 
     .site-nav {
@@ -170,8 +201,8 @@ const navItems = [
   }
 
   @media (max-width: 365px) {
-    .brand img {
-      width: 142px;
+    .brand-cn {
+      height: 46px;
     }
 
     .contact-btn {

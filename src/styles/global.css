@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shaun Software — global design tokens
+   银河几何科技（Shaun Software）— global design tokens
    Warm paper, dark ink, ticket amber, hard offset shadows and crisp pixels.
    ========================================================================== */
 
@@ -16,6 +16,16 @@
   src: url("/fonts/inter-latin-wght.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
+  font-display: swap;
+}
+
+/* 得意黑 Smiley Sans — official v2.0.1 release, SIL OFL 1.1.
+   Used for the Chinese brand signature; the supplied logo is also outlined. */
+@font-face {
+  font-family: "Smiley Sans";
+  src: url("/fonts/SmileySans-Oblique.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -43,6 +53,7 @@
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-display: "Bricolage Grotesque", "Inter Variable", -apple-system, BlinkMacSystemFont,
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-smiley: "Smiley Sans", "Bricolage Grotesque", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas,
     monospace;
 

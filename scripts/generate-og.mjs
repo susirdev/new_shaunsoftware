@@ -19,7 +19,10 @@ const chromeCandidates = [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "/usr/bin/google-chrome",
+  "/usr/bin/google-chrome-stable",
+  "/opt/google/chrome/chrome",
   "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 ].filter(Boolean);
 
@@ -28,7 +31,7 @@ if (!executablePath) {
   throw new Error("Chrome/Edge not found. Set CHROME_PATH and run again.");
 }
 
-const mime = { ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
+const mime = { ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const dataUri = (relativePath) => {
   const fullPath = join(publicDir, relativePath);
   return `data:${mime[extname(relativePath)] || "application/octet-stream"};base64,${readFileSync(fullPath).toString("base64")}`;
@@ -38,6 +41,7 @@ const inter = dataUri("fonts/inter-latin-wght.woff2");
 const bricolage = dataUri("fonts/bricolage-grotesque-latin-wght.woff2");
 const logoBlack = dataUri("logo-black.png");
 const logoWhite = dataUri("logo-white.png");
+const logoCn = dataUri("logo-cn.svg");
 const desk = dataUri("images/desk.png");
 const appIcon = dataUri("images/app-icon.png");
 const flightPoster = dataUri("shots/reveal-flight-poster.webp");
@@ -61,9 +65,11 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;background:#f6f1e5;color
 .card{position:relative;width:1200px;height:630px;padding:62px 78px}
 .top{display:flex;align-items:center;justify-content:space-between}
 .logo{width:325px;display:block}
+.brands{display:flex;align-items:center;gap:18px}
+.logo-cn{display:block;width:auto;height:57px}
 .site{font:600 20px Bricolage,ui-monospace,monospace;letter-spacing:.03em;color:#554f42;display:flex;gap:10px;align-items:center}
 .site i{width:10px;height:10px;background:#f7bc34;border:2px solid #191714;display:block}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:40px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:24px}
 h1{font:900 91px/1.2 Inter,"Microsoft YaHei",sans-serif;letter-spacing:-.045em;margin:0;white-space:nowrap}
 h1 mark{color:inherit;background:linear-gradient(transparent 71%,#ffca54 71%,#ffca54 92%,transparent 92%)}
 p{font-size:26px;line-height:1.7;color:#554f42;margin:19px 0 0;font-weight:450;white-space:nowrap}
@@ -79,9 +85,9 @@ p{font-size:26px;line-height:1.7;color:#554f42;margin:19px 0 0;font-weight:450;w
 .pill span{color:#675f50;font-weight:450}
 .hairline{position:absolute;right:78px;bottom:72px;font:600 14px ui-monospace,Consolas,monospace;color:#675f50;letter-spacing:.09em}
 </style></head><body><div class="card">
-  <div class="top"><img class="logo" src="${logoBlack}" alt=""><div class="site"><i></i>shaunx.me</div></div>
+  <div class="top"><div class="brands"><img class="logo" src="${logoBlack}" alt=""><img class="logo-cn" src="${logoCn}" alt=""></div><div class="site"><i></i>shaunx.me</div></div>
   <div class="hero">
-    <div><h1>给日常做点<br><mark>有趣的 App</mark>。</h1><p>这里是 Shaun Software，一间独立软件工作室。</p></div>
+    <div><h1>给日常做点<br><mark>有趣的 App</mark>。</h1><p>这里是银河几何科技，一间独立软件工作室。</p></div>
     <div class="art"><div class="sun"></div><span class="star s1">${star(28)}</span><span class="star s2">${star(21)}</span><img class="desk" src="${desk}" alt=""></div>
   </div>
   <div class="pill"><img src="${appIcon}" alt=""><b>命运之旅 DestinyFlight</b><span>· iOS 即将上架</span></div>
@@ -95,10 +101,11 @@ ${sharedFonts}
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:#191714;color:#fffcf4;font-family:Inter,"Microsoft YaHei",sans-serif}
 .card{position:relative;isolation:isolate;width:1200px;height:630px;padding:58px 76px;overflow:hidden;background-color:#191714;background-image:radial-gradient(rgba(255,252,244,.1) 1px,transparent 1.4px),radial-gradient(circle at 82% 44%,rgba(247,188,52,.16),transparent 42%);background-size:23px 23px,100% 100%}
 .top{display:flex;align-items:center;gap:18px}
-.logo{width:264px;display:block}
+.logo{width:244px;display:block}
+.logo-cn{display:block;width:auto;height:54px}
 .rule{height:25px;width:1.5px;background:rgba(255,252,244,.3);margin:0 5px}
 .tag{font:600 17px Bricolage,Inter,sans-serif;color:#ffca54;letter-spacing:.02em}
-.copy{width:660px;margin-top:53px}
+.copy{width:660px;margin-top:23px}
 .kicker{display:flex;align-items:center;gap:10px;font:650 17px ui-monospace,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;color:#ffca54;margin-bottom:16px}
 .kicker i{display:block;width:11px;height:11px;background:#ffca54;transform:rotate(45deg)}
 h1{font:800 68px/1.24 Bricolage,Inter,"Microsoft YaHei",sans-serif;letter-spacing:-.04em;margin:0;color:#fffcf4;text-shadow:none}
@@ -119,7 +126,7 @@ h1 em{font-style:normal;color:#ffca54}
 .url{position:absolute;left:76px;bottom:37px;z-index:4;display:flex;align-items:center;gap:10px;font:600 14px ui-monospace,Consolas,monospace;color:rgba(255,252,244,.48);letter-spacing:.08em}
 .url i{display:block;width:7px;height:7px;background:#f7bc34}
 </style></head><body><div class="card">
-  <div class="top"><img class="logo" src="${logoWhite}" alt=""><span class="rule"></span><span class="tag">命运之旅 · DestinyFlight</span></div>
+  <div class="top"><img class="logo" src="${logoWhite}" alt=""><img class="logo-cn" src="${logoCn}" alt=""><span class="rule"></span><span class="tag">命运之旅 · DestinyFlight</span></div>
   <div class="copy">
     <div class="kicker"><i></i>iOS App · 1.0.0 · 即将上架</div>
     <h1>把重要的日子，<br>变成一段<em>真实的旅程</em>。</h1>

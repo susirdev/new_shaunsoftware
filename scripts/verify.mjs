@@ -6,6 +6,7 @@
  * With VERIFY_SCREENSHOTS=1 it also writes curated previews to docs/screenshots.
  */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,14 +26,17 @@ const chromeCandidates = [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "/usr/bin/google-chrome",
+  "/usr/bin/google-chrome-stable",
+  "/opt/google/chrome/chrome",
   "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 ].filter(Boolean);
 const executablePath = chromeCandidates.find((candidate) => existsSync(candidate));
 if (!executablePath) throw new Error("Chrome/Edge not found. Set CHROME_PATH before running verify.");
 
 const pages = [
-  { name: "home", path: "/", mustContain: ["给日常做点", "有趣的 App", "我们的应用"] },
+  { name: "home", path: "/", mustContain: ["给日常做点", "有趣的 App", "我们的应用", "这里是银河几何科技"] },
   {
     name: "destinyflight",
     path: "/destinyflight/",
@@ -46,12 +50,12 @@ const pages = [
   {
     name: "privacy",
     path: "/privacy/",
-    mustContain: ["隐私政策", "生效日期：2026 年 12 月 16 日", "本 App 不做的事", "联系方式"],
+    mustContain: ["隐私政策", "生效日期：2026 年 12 月 16 日", "由银河几何科技", "本 App 不做的事", "联系方式"],
   },
   {
     name: "data",
     path: "/data/",
-    mustContain: ["数据来源与许可", "VRS standing-data", "ODbL 1.0", "OurAirports", "署名"],
+    mustContain: ["数据来源与许可", "VRS standing-data", "ODbL 1.0", "OurAirports", "署名", "银河几何科技"],
   },
 ];
 
@@ -72,13 +76,17 @@ const record = (name, passed) => results.push(`${passed ? "PASS" : "FAIL"}  ${na
 async function settleImages(page) {
   await page.evaluate(async () => {
     const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    // Smooth scrolling would still be in flight when the full-page screenshot is taken.
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
     let y = 0;
     while (y < document.documentElement.scrollHeight) {
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: "instant" });
       await pause(130);
       y += Math.max(380, Math.floor(window.innerHeight * 0.78));
     }
-    window.scrollTo(0, document.documentElement.scrollHeight);
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
     await pause(350);
     await Promise.all(
       [...document.images].map(
@@ -91,8 +99,9 @@ async function settleImages(page) {
           }),
       ),
     );
-    window.scrollTo(0, 0);
-    await pause(160);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await pause(220);
+    root.style.scrollBehavior = previousBehavior;
   });
 }
 
@@ -133,10 +142,15 @@ for (const viewport of viewports) {
       text: document.body.innerText,
     }));
     check(meta.title.length > 6, `${viewport.name} ${spec.path}: missing title`);
+    check(meta.title.includes("银河几何科技"), `${viewport.name} ${spec.path}: title is missing the Chinese brand name`);
     check(meta.description.length > 30, `${viewport.name} ${spec.path}: missing meta description`);
     check(meta.canonical.startsWith("https://shaunx.me/"), `${viewport.name} ${spec.path}: bad canonical ${meta.canonical}`);
     check(meta.h1 === 1, `${viewport.name} ${spec.path}: expected exactly one h1, got ${meta.h1}`);
     check(meta.imageAlts, `${viewport.name} ${spec.path}: an image is missing alt text`);
+    check(
+      !/Shaun Software/i.test(meta.text),
+      `${viewport.name} ${spec.path}: visible Chinese copy still says Shaun Software instead of 银河几何科技`,
+    );
     for (const needle of spec.mustContain) {
       check(meta.text.replace(/\s+/g, " ").includes(needle), `${viewport.name} ${spec.path}: missing copy "${needle}"`);
     }
@@ -306,9 +320,30 @@ for (const viewport of viewports) {
   await context.close();
 }
 
+// ----------------------------------------------------- Brand asset invariants
+{
+  // The two original English pixel wordmarks and the supplied source logo must stay byte-identical.
+  const expected = {
+    "public/logo-black.png": "40b1d986327dec3eb30354ee38fe6566b113d80f8b26dca38617de13c5c6b889",
+    "public/logo-white.png": "4e90a73804cc9acd1201ea00543e2049ac4d22168d2bf6cf786130ee60e5f7d7",
+    "src/assets/brand/logo-cn.source.svg": "b6f2ef5b8fd4f62c4efa6c4ebc41c51ce04c3df932f5aa3f6fedc0954fe99e40",
+  };
+  for (const [file, sha] of Object.entries(expected)) {
+    const actual = createHash("sha256").update(readFileSync(join(root, file))).digest("hex");
+    check(actual === sha, `${file}: original logo bytes changed`);
+  }
+  for (const file of ["public/logo-cn.svg", "public/fonts/SmileySans-Oblique.woff2", "public/fonts/SmileySans-LICENSE.txt"]) {
+    check(existsSync(join(root, file)), `brand asset missing: ${file}`);
+  }
+  const outlined = readFileSync(join(root, "public/logo-cn.svg"), "utf8");
+  check(!outlined.includes("<text"), "production Chinese logo must be outlined, not depend on installed fonts");
+  check(outlined.includes("<path"), "production Chinese logo is incomplete");
+  record("Brand: English logos and source artwork untouched; Chinese Smiley Sans logo ready", true);
+}
+
 await browser.close();
 
-console.log("\nShaun Software · site verification");
+console.log("\n银河几何科技 · site verification");
 console.log(`Base URL: ${base}`);
 for (const line of results) console.log(line);
 if (failures.length) {
